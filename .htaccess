@@ -1,0 +1,30 @@
+# Enable rewrite engine
+RewriteEngine On
+
+# Set base directory - sesuaikan dengan nama folder Anda
+RewriteBase /Inventory/
+
+# Redirect root langsung ke login admin
+RewriteRule ^$ admin/login.php [L,R=302]
+
+# Redirect index.php ke login admin
+RewriteRule ^index\.php$ admin/login.php [L,R=302]
+
+# Allow access to existing files
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^ - [L]
+
+# Allow access to existing directories  
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Allow access to admin folder
+RewriteRule ^admin/ - [L]
+
+# Allow access to petugas folder
+RewriteRule ^petugas/ - [L]
+
+# Allow access to assets
+RewriteCond %{REQUEST_URI} !^/Inventory/(vendor|css|images|js)/
+RewriteCond %{REQUEST_URI} !^/Inventory/admin/login\.php$
+RewriteRule ^(.*)$ admin/login.php [L,R=302]
